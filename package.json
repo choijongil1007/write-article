@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "db:migrate:local": "wrangler d1 migrations apply write-article --local",
-    "db:migrate:remote": "wrangler d1 migrations apply write-article --remote",
+    "db:migrate:local": "wrangler d1 migrations apply write-article-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply write-article-db --remote",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },

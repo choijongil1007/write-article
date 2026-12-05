@@ -16,7 +16,7 @@ npm run dev
 
 ```bash
 npx wrangler login
-npx wrangler d1 create write-article      # 출력된 database_id 를 wrangler.jsonc 에 입력
+npx wrangler d1 create write-article-db      # 출력된 database_id 를 wrangler.jsonc 에 입력
 npm run db:migrate:remote
 npx wrangler secret put ANTHROPIC_API_KEY
 npm run deploy

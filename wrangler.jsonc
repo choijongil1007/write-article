@@ -8,9 +8,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "write-article",
-      // `npx wrangler d1 create write-article` 출력의 database_id 로 교체하세요 (로컬 개발에는 불필요)
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "write-article-db",
+      "database_id": "3cbc371c-97a1-4fea-bff8-afe0a9a13b67",
       "migrations_dir": "migrations"
     }
   ]
