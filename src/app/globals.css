@@ -48,7 +48,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
 .lead { margin: 0; font-size: 15px; color: var(--text); }
 
 /* cards */
-.grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.grid { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.grid > li { flex: 1 1 280px; max-width: 320px; }
 .card { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s, border-color .2s; }
 .card:hover { transform: translateY(-3px); border-color: var(--tint-line); box-shadow: 0 2px 4px rgba(15,27,45,.05), 0 14px 32px rgba(31,90,150,.12); }
 .card-cover { height: 120px; display: flex; align-items: flex-end; padding: 14px 18px; color: rgba(255,255,255,.92); font-size: 12px; font-weight: 700; letter-spacing: .08em; background: linear-gradient(135deg, #0c2d57 0%, #1f5a96 55%, #7ea6d3 100%); }
@@ -72,7 +73,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 80px; }
 
 /* editor */
 .editor { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
-.title { font: inherit; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 8px 0 12px; outline: none; }
+.editor > * { min-width: 0; }
+.title { width: 100%; font: inherit; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 8px 0 12px; outline: none; }
 .title:focus { border-color: var(--accent); }
 .title::placeholder { color: #b6c0cd; }
 textarea { width: 100%; min-height: 55vh; padding: 20px; font: inherit; line-height: 1.85; color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); resize: vertical; background: #fff; box-shadow: var(--shadow); outline: none; }
