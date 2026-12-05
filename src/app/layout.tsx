@@ -9,7 +9,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko">
       <body>
         <header className="top">
-          <Link href="/" className="brand">✍️ Write Article</Link>
+          <Link href="/" className="brand">Write <span>Article</span></Link>
           <Link href="/posts/new" className="btn primary">새 글</Link>
         </header>
         <main>{children}</main>
