@@ -88,3 +88,6 @@ textarea:focus { border-color: var(--accent-light); box-shadow: 0 0 0 3px rgba(5
 .warn { color: #b45309; font-size: 14px; }
 .err { color: #b42318; font-size: 14px; }
 .ok { color: #0f7a43; font-size: 14px; }
+
+.link-input { flex: 1; min-width: 220px; font: inherit; font-size: 14px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--tint); outline: none; }
+.link-input:focus { border-color: var(--accent-light); background: #fff; box-shadow: 0 0 0 3px rgba(59,120,181,.15); }
