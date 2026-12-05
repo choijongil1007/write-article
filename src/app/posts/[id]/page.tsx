@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function PostPage({ params }: { params: Promise<{ id: string }> }) {
   const id = parseId((await params).id);
-  const post = id ? getPost(id) : undefined;
+  const post = id ? await getPost(id) : undefined;
   if (!post) notFound();
-  return <Editor post={post} variants={getVariants(post.id)} />;
+  return <Editor post={post} variants={await getVariants(post.id)} />;
 }

@@ -9,7 +9,7 @@ type Tab = "source" | Platform;
 
 async function api<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, { ...init, headers: { "Content-Type": "application/json" } });
-  if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? `요청 실패 (${res.status})`);
+  if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? `요청 실패 (${res.status})`);
   return res.status === 204 ? (undefined as T) : res.json();
 }
 

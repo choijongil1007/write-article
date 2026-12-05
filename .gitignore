@@ -1,6 +1,9 @@
 node_modules
 .next
-data/*.db*
+data/
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+.open-next
+.wrangler
+.dev.vars

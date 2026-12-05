@@ -1,0 +1,2 @@
+# 로컬 개발/프리뷰용 (.dev.vars 로 복사). 운영에서는 `wrangler secret put ANTHROPIC_API_KEY`
+ANTHROPIC_API_KEY=
