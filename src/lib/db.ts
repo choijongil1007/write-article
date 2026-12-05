@@ -5,6 +5,7 @@ export type Post = {
   id: number;
   title: string;
   content: string;
+  source_url: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -37,9 +38,16 @@ export async function getPost(id: number): Promise<Post | undefined> {
   return (await DB().prepare("SELECT * FROM posts WHERE id = ?").bind(id).first<Post>()) ?? undefined;
 }
 
-export async function createPost(title: string, content: string): Promise<Post> {
-  const r = await DB().prepare("INSERT INTO posts (title, content) VALUES (?, ?)").bind(title, content).run();
+export async function createPost(title: string, content: string, sourceUrl: string | null = null): Promise<Post> {
+  const r = await DB()
+    .prepare("INSERT INTO posts (title, content, source_url) VALUES (?, ?, ?)")
+    .bind(title, content, sourceUrl)
+    .run();
   return (await getPost(r.meta.last_row_id))!;
+}
+
+export async function getPostBySource(url: string): Promise<Post | undefined> {
+  return (await DB().prepare("SELECT * FROM posts WHERE source_url = ?").bind(url).first<Post>()) ?? undefined;
 }
 
 export async function updatePost(id: number, title: string, content: string): Promise<Post | undefined> {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import { PLATFORMS, PLATFORM_LABEL, type Platform } from "@/lib/platforms";
 import type { Post, Variant } from "@/lib/db";
@@ -25,6 +26,9 @@ export function Editor({ post: initial, variants: initialVariants }: { post: Pos
     Object.fromEntries(initialVariants.map((v) => [v.platform, v.content])),
   );
   const [tab, setTab] = useState<Tab>("source");
+  const [importUrl, setImportUrl] = useState("");
+  const [sourceUrl, setSourceUrl] = useState<string | null>(null);
+  const [existingId, setExistingId] = useState<number | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
 
@@ -42,12 +46,34 @@ export function Editor({ post: initial, variants: initialVariants }: { post: Pos
     }
   }
 
+  const onImport = () =>
+    run("import", async () => {
+      setExistingId(null);
+      const res = await fetch("/api/import/preview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: importUrl }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        title?: string; content?: string; source_url?: string; error?: string; existingId?: number;
+      };
+      if (!res.ok) {
+        if (data.existingId) setExistingId(data.existingId);
+        throw new Error(data.error ?? `요청 실패 (${res.status})`);
+      }
+      setTitle(data.title ?? "");
+      setContent(data.content ?? "");
+      setSourceUrl(data.source_url ?? null);
+      setTab("source");
+      setMsg({ kind: "ok", text: "문서를 불러왔습니다. 내용을 확인하고 저장하세요." });
+    });
+
   /** 저장 후 최신 Post 반환. 새 글이면 URL 을 /posts/:id 로 교체한다. */
   async function save(): Promise<Post> {
     if (post && !dirty) return post;
     const saved = post
       ? await api<Post>(`/api/posts/${post.id}`, { method: "PUT", body: JSON.stringify({ title, content }) })
-      : await api<Post>("/api/posts", { method: "POST", body: JSON.stringify({ title, content }) });
+      : await api<Post>("/api/posts", { method: "POST", body: JSON.stringify({ title, content, source_url: sourceUrl ?? undefined }) });
     setPost(saved);
     if (!post) window.history.replaceState(null, "", `/posts/${saved.id}`);
     return saved;
@@ -98,6 +124,21 @@ export function Editor({ post: initial, variants: initialVariants }: { post: Pos
 
   return (
     <div className="editor">
+      {!post && (
+        <div className="bar">
+          <input
+            className="link-input"
+            placeholder="구글 문서 링크를 붙여 넣으면 내용을 불러옵니다"
+            value={importUrl}
+            onChange={(e) => setImportUrl(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && importUrl.trim() && !busy && onImport()}
+          />
+          <button className="btn" disabled={!!busy || !importUrl.trim()} onClick={onImport}>
+            {busy === "import" ? "불러오는 중…" : "불러오기"}
+          </button>
+          {existingId && <Link href={`/posts/${existingId}`} className="ok">기존 글 열기 →</Link>}
+        </div>
+      )}
       <input className="title" placeholder="제목" value={title} onChange={(e) => setTitle(e.target.value)} />
 
       <div className="tabs" role="tablist">
